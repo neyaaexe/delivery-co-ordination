@@ -12,6 +12,16 @@ import UserDashboard from './pages/user/dashboard'
 import UserSettings from './pages/user/settings'
 import UserMessage from './pages/user/message'
 import UserDeliveryStatus from './pages/user/deliverystatus'
+import Deliverymandashboard from './pages/deliveryman/dashboard'
+import Deliverymansettings from './pages/deliveryman/settings'
+import Delivery from './pages/deliveryman/deliverylayout'
+import Deliverymanmessage from './pages/deliveryman/message'
+import DMDeliveryStatus from './pages/deliveryman/deliverystatus'
+import Admin from './pages/admin/adminlayout'
+import AdminDashboard from './pages/admin/dashboard'
+import AdminSettings from './pages/admin/settings'
+import AdminUserDetails from './pages/admin/userdetails'
+import AdminDeliveryDetails from './pages/admin/deliverydetails'
 
 function App() {
   
@@ -27,6 +37,21 @@ function App() {
               <Route path="message" element={<UserMessage/>}/>
               <Route path="deliverydetails" element={<UserDeliveryStatus/>}/>
           </Route>
+          
+          <Route path="/delivery" element={<Delivery/>}>
+              <Route path="dashboard" element={<Deliverymandashboard/>}/>
+              <Route path="settings" element={<Deliverymansettings/>}/>
+              <Route path="message" element={<Deliverymanmessage/>}/>
+              <Route path="deliverydetails" element={<DMDeliveryStatus/>}/>
+          </Route>
+
+          <Route path="/admin" element={<Admin/>}>
+              <Route path="dashboard" element={<AdminDashboard/>}/>
+              <Route path="settings" element={<AdminSettings/>}/>
+              <Route path="userdetails" element={<AdminUserDetails/>}/>
+              <Route path="deliverydetails" element={<AdminDeliveryDetails/>}/>
+          </Route>
+          
          </Routes>
       </BrowserRouter>
   )
