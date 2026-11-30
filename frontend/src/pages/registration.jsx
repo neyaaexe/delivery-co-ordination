@@ -7,13 +7,23 @@ function Registration()
 {
     const navigate = useNavigate();
     const{register,handleSubmit,formState:{errors}} = useForm({resolver:zodResolver(registerschema) })
-    function onSubmit(data)
+    const onSubmit = async(data)=>
     {
         console.log(data)
-        alert("register success")
-        navigate("/login",{
-            state:data
-        })
+        try{
+            const response = await API.post("/api/users/register",data);
+            if(response.data.success===true)
+            {
+                alert("registered successfully")
+                navigate("/login",{
+                    state:data
+                })
+            }
+        }
+        catch(error){
+            console.log(error.response)
+            alert("user already exists")
+        }
     }
     return(
     <>
