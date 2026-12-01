@@ -6,10 +6,10 @@ function Login()
     const location=useLocation();
     const navigate = useNavigate();
     const[formdata,setFormdata]=useState({
-        username:" ",
-        password:" ",
-        email:" ",
-        role:" ",
+        username:"",
+        password:"",
+        email:"",
+        role:"",
     })
     const handleChange=(e)=>
     {
@@ -19,6 +19,11 @@ function Login()
     {
         e.preventDefault()
         const registerdata = location.state
+        if (!registerdata) {
+         alert("Please register first")
+         navigate("/registration")
+         return
+     }
         console.log(formdata)
         console.log(registerdata)
         alert("form submitted successfully")
@@ -65,7 +70,7 @@ function Login()
           <input className="border border-gray-300 rounded-md py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" placeholder="enter your password" required name="password" value={formdata.password} onChange={handleChange} />
           
           <label>role</label>
-          <select className="border border-gray-300 rounded-md py-2 px-4" name="role" values={formdata.role} onChange={handleChange}>
+          <select className="border border-gray-300 rounded-md py-2 px-4" name="role" value={formdata.role} onChange={handleChange}>
                 <option value="">Select your role</option>
                 <option value="user">User</option>
                 <option value="delivery-man">Delivery Man</option>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerschema } from "../components/FormSchema/registerschema";
+import API from "../components/api";
 function Registration()
 {
     const navigate = useNavigate();
@@ -20,10 +21,11 @@ function Registration()
                 })
             }
         }
-        catch(error){
-            console.log(error.response)
-            alert("user already exists")
-        }
+       catch(error){
+    console.log("ERROR:", error)
+    console.log("RESPONSE:", error.response)
+    console.log("MESSAGE:", error.message)
+}
     }
     return(
     <>
