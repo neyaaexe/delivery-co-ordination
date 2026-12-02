@@ -18,11 +18,14 @@ function AdminDashboard()
    }
 
 }
-displayUsers();
+useEffect(() => {
+    displayUsers();
+}, []);
 return(
     <>
     <table className="min-w-full border border-black ">
         <thead>
+            <th className="border border-black px-4 py-2">S.No</th>
             <th className="border border-black px-4 py-2">Name</th>
             <th className="border border-black px-4 py-2">Email</th>
             <th className="border border-black px-4 py-2">Age</th>

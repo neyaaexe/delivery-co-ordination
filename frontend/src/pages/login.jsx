@@ -49,7 +49,7 @@ function Login()
         }
         catch(error)
         {
-            console.log(error.response)
+           console.log(error.response.data.message)
             alert("login failed")
         }
     
@@ -74,7 +74,7 @@ function Login()
           <select className="border border-gray-300 rounded-md py-2 px-4" name="role" value={formdata.role} onChange={handleChange}>
                 <option value="">Select your role</option>
                 <option value="user">User</option>
-                <option value="delivery-man">Delivery Man</option>
+                <option value="delivery">Delivery Man</option>
                 <option value="admin">Admin</option>
           </select>
           <button className="bg-blue-800 text-amber-50 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-md" type='submit'>LOGIN</button>

@@ -70,6 +70,7 @@ const loginUser=async(req,res)=>
         const {email,password}=req.body
         const existemail=await User.findOne({email})
 
+
         if(!existemail)
         {
             return res.status(404).json({
@@ -81,6 +82,8 @@ const loginUser=async(req,res)=>
 
         const validpassword=await bcrypt.compare(password,existemail.password)
 
+        console.log("Entered email:", email)
+        console.log("User found:", existemail)
         if(!validpassword)
         {
             return res.status(401).json({
@@ -89,7 +92,7 @@ const loginUser=async(req,res)=>
                 data:password
             })
         }
-
+        console.log("Password matched:", validpassword)
         res.status(200).json({
             success:true,
             message:"login successful",
