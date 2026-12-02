@@ -1,55 +1,56 @@
-import { BrowserRouter, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import API from "../components/api";
+
 function Login()
 {  
-    const location=useLocation();
     const navigate = useNavigate();
+
     const[formdata,setFormdata]=useState({
         username:"",
         password:"",
         email:"",
         role:"",
     })
+
     const handleChange=(e)=>
     {
         setFormdata({...formdata,[e.target.name]:e.target.value})
     }
-    const formSubmit=(e)=>
+
+    const formSubmit=async(e)=>
     {
         e.preventDefault()
-        const registerdata = location.state
-        if (!registerdata) {
-         alert("Please register first")
-         navigate("/registration")
-         return
-     }
-        console.log(formdata)
-        console.log(registerdata)
-        alert("form submitted successfully")
-        if( registerdata.name === formdata.username &&
-        registerdata.email === formdata.email &&
-        registerdata.password === formdata.password
-        && registerdata.role === formdata.role)
+        try{
+            const response = await API.post("/api/users/login",formdata);
+            if(response.data.success===true)
+            {
+                alert("login successfull")
+
+                if(response.data.data.role==="admin")
+                {
+                    navigate("/admin",
+                       { state:formdata}
+                    )
+                }
+                else if(response.data.data.role==="user")
+                {
+                    navigate("/user",
+                       { state:formdata}
+                    )
+                }
+                else if(response.data.data.role==="delivery")
+                {
+                    navigate("/delivery",
+                       { state:formdata}
+                    )
+                }
+            }
+        }
+        catch(error)
         {
-            if(formdata.role === "user")
-            {
-                navigate("/user",
-                   { state:formdata}
-                )
-            }
-            else if(formdata.role === "delivery-man")
-            {
-                navigate("/delivery",
-                   { state:formdata}
-                )
-            }
-            else if(formdata.role === "admin")
-            {
-                navigate("/admin",
-                   { state:formdata}
-                )
-            }
+            console.log(error.response)
+            alert("login failed")
         }
     
    }

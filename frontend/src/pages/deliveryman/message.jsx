@@ -2,7 +2,7 @@ function Deliverymanmessage()
 {
     return(
         <>
-        <div className="text-fuchsia-800 font-extrabold font-sans"> Delivery man message PAGE</div>
+        <div className="text-fuchsia-800 font-extrabold font-sans"> MESSAGEPAGE</div>
         </>
     )
 }

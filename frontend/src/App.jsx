@@ -42,7 +42,7 @@ function App() {
               <Route path="dashboard" element={<Deliverymandashboard/>}/>
               <Route path="settings" element={<Deliverymansettings/>}/>
               <Route path="message" element={<Deliverymanmessage/>}/>
-              <Route path="deliverydetails" element={<DMDeliveryStatus/>}/>
+              <Route path="deliverystatus" element={<DMDeliveryStatus/>}/>
           </Route>
 
           <Route path="/admin" element={<Admin/>}>

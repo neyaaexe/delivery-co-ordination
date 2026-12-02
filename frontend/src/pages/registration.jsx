@@ -1,13 +1,15 @@
-import { BrowserRouter } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerschema } from "../components/FormSchema/registerschema";
 import API from "../components/api";
+
 function Registration()
 {
     const navigate = useNavigate();
+
     const{register,handleSubmit,formState:{errors}} = useForm({resolver:zodResolver(registerschema) })
+    
     const onSubmit = async(data)=>
     {
         console.log(data)
@@ -22,10 +24,10 @@ function Registration()
             }
         }
        catch(error){
-    console.log("ERROR:", error)
-    console.log("RESPONSE:", error.response)
-    console.log("MESSAGE:", error.message)
-}
+            console.log("ERROR:", error)
+            console.log("RESPONSE:", error.response)
+            console.log("MESSAGE:", error.message)
+        }
     }
     return(
     <>

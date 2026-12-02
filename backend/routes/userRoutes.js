@@ -1,13 +1,10 @@
 const express=require("express")
 const router = express.Router();
 
-const{registerUser}=require("../controller/userController")
+const{loginUser,registerUser,getUsers}=require("../controller/userController")
 
+router.post("/login",loginUser);
 router.post("/register",registerUser);
-
-router.post("/register",(req,res,next)=>{
-    console.log("REGISTER ROUTE HIT");
-    next();
-}, registerUser);
+router.get("/getusers",getUsers);
 
 module.exports=router;

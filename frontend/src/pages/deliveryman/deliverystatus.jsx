@@ -2,7 +2,7 @@ function DMDeliveryStatus()
 {
     return(
         <>
-        <div className="text-fuchsia-800 font-extrabold font-sans">DELIVERY MAN Delivery Status PAGE</div>
+        <div className="text-fuchsia-800 font-extrabold font-sans">DELIVERY STATUS PAGE</div>
         </>
     )
 }
