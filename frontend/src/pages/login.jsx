@@ -22,7 +22,7 @@ function Login()
     {
         e.preventDefault()
         try{
-            const response = await API.post("/api/users/login",formdata);
+            const response = await API.post("/api/auth/login",formdata);
             if(response.data.success===true)
             {
                 alert("login successfull")

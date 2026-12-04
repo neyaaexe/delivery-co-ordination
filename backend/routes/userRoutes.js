@@ -1,13 +1,12 @@
 const express=require("express")
 const router = express.Router();
 
+
 const authmiddleware=require("../middleware/authmiddleware");
 const authorizedrole=require("../middleware/rolemiddleware");
 
-const{loginUser,registerUser,getUsers}=require("../controller/userController")
+const{getUsers}=require("../controller/authController")
 
-router.post("/login",loginUser);
-router.post("/register",registerUser);
 router.get("/getusers",authmiddleware,(req,res)=>{
     res.status(200).json({
         succes:true,
