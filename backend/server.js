@@ -16,7 +16,7 @@ const authRoutes = require("./routes/authRoutes");
 const errorhandling=require('./middleware/errorhandling')
 const limit=require("./middleware/ratelimitmiddleware")
 
-app.use(limit)
+
 app.use("/api/users", userRoutes);
 app.use("/api/auth", limit,authRoutes);
 app.use(errorhandling)

@@ -15,8 +15,7 @@ function Login()
         role:"",
     })
 
-    const handleChange=(e)=>
-    {
+    function handleChange(e){
         setFormdata({...formdata,[e.target.name]:e.target.value})
     }
 
@@ -24,37 +23,33 @@ function Login()
     {
         e.preventDefault()
         try{
-            const response = await API.post("/api/auth/login",formdata);
-            if(response.data.success===true)
+            const response = await API.post("api/auth/login",formdata)
+            if(response.data.success === true)
             {
-                alert("login successfull")
+                localStorage.setItem("token",response.data.token)
+                const decode = jwtDecode(response.data.token);
+                console.log(decode);
 
-                if(response.data.user.role==="admin")
+                if(decode.role === 'admin')
                 {
-                    navigate("/admin",
-                       { state:formdata}
-                    )
+                    alert("Login successful")
+                    navigate("/admin");
                 }
-                else if(response.data.user.role==="user")
+                else if(decode.role === 'user')
                 {
-                    navigate("/user",
-                       { state:formdata}
-                    )
+                    alert('login Successful')
+                    navigate('/user')
                 }
-                else if(response.data.user.role==="delivery")
+                else if(decode.role === 'delivery')
                 {
-                    navigate("/delivery",
-                       { state:formdata}
-                    )
+                    alert('login successful')
+                    navigate('/delivery')
                 }
             }
         }
-        catch(error)
-        {
-           console.log(error.response.data.message)
-            alert("login failed")
-        }
-    
+    catch(error) {
+        console.log(error.response.data)
+    }    
    }
     return(
     <>

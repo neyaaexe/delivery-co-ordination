@@ -2,7 +2,7 @@ const ratelimit = require("express-rate-limit")
 
 const limiter = ratelimit({
     windowMs:1*60*1000,
-    limit:5,
+    limit:20,
     message:{
         success:false,
         message:'too many requests -_-'
