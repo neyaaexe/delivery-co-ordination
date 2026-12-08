@@ -5,8 +5,11 @@ function AdminDashboard()
    const [users,setUsers]=useState([]);
    const displayUsers=async()=>{
    try{
-    const response = await API.get("/api/users/getUsers")
-
+    const response = await API.get("/api/users/getusers", {
+    headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+})
     if (response.data.success===true)
     {
         setUsers(response.data.data)
@@ -25,11 +28,13 @@ return(
     <>
     <table className="min-w-full border border-black ">
         <thead>
+            <tr>
             <th className="border border-black px-4 py-2">S.No</th>
             <th className="border border-black px-4 py-2">Name</th>
             <th className="border border-black px-4 py-2">Email</th>
             <th className="border border-black px-4 py-2">Age</th>
             <th className="border border-black px-4 py-2">Role</th>
+            </tr>
         </thead>
 
         <tbody>

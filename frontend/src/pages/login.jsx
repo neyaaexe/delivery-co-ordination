@@ -29,19 +29,19 @@ function Login()
             {
                 alert("login successfull")
 
-                if(response.data.data.role==="admin")
+                if(response.data.user.role==="admin")
                 {
                     navigate("/admin",
                        { state:formdata}
                     )
                 }
-                else if(response.data.data.role==="user")
+                else if(response.data.user.role==="user")
                 {
                     navigate("/user",
                        { state:formdata}
                     )
                 }
-                else if(response.data.data.role==="delivery")
+                else if(response.data.user.role==="delivery")
                 {
                     navigate("/delivery",
                        { state:formdata}
