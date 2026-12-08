@@ -2,6 +2,13 @@ const User = require("../models/user")
 const dotenv = require("dotenv")
 const jwt = require("jsonwebtoken")
 dotenv.config()
+
+const {PutObjectCommand}=require('@aws-sdk/client-s3')
+const crypto=require('crypto')
+const s3=require('../config/s3')
+const {GetObjectCommand}=require('@aws-sdk/client-s3')
+const{getSignal}=require('@aws-sdk/s3-request-presigner')
+
 const getUsers=async(req,res)=>
 {
     try{
@@ -96,4 +103,19 @@ const updateprofile=async (req,res,next)=>{
     }
 }
 
-module.exports={getUsers,getuserbyId,updateprofile}
+const uploadProfilePhoto=async(req,res)=>
+{
+    try{
+        if(!req.file)
+        {
+            return res.status(400).json({
+                success:false
+            })
+        }
+    }
+    catch{
+
+    }
+}
+
+module.exports={getUsers,getuserbyId,updateprofile,uploadProfilePhoto}
