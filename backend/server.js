@@ -8,14 +8,10 @@ const dotenv=require("dotenv")
 dotenv.config()
 connectDB()
 
-const errorhandling=require("./middleware/errorhandling")
-app.use(errorhandling)
-
-
 app.use(cors())
 app.use(express.json())
 
-const userRoutes = require ("./routes/authRoutes")
+const userRoutes = require ("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes");
 const errorhandling=require('./middleware/errorhandling')
 const limit=require("./middleware/ratelimitmiddleware")

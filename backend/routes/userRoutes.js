@@ -5,16 +5,8 @@ const router = express.Router();
 const authmiddleware=require("../middleware/authmiddleware");
 const authorizedrole=require("../middleware/rolemiddleware");
 
-const{getUsers}=require("../controller/authController");
-const { updateprofile } = require("../controller/userController");
 
-router.get("/getusers",authmiddleware,(req,res)=>{
-    res.status(200).json({
-        succes:true,
-        message:"profile accessed succesfully",
-        user:req.user 
-    })
-})
+const {getUsers, getuserbyId, updateprofile } = require("../controller/userController");
 
 router.get("/getusers",
     authmiddleware,
@@ -28,7 +20,7 @@ router.get("/getuserbyid",
 )
 
 router.patch(
-    'updateprofile',
+    '/updateprofile',
     authmiddleware,
     authorizedrole("user"),
     updateprofile
