@@ -17,10 +17,13 @@ app.use(express.json())
 
 const userRoutes = require ("./routes/authRoutes")
 const authRoutes = require("./routes/authRoutes");
+const errorhandling=require('./middleware/errorhandling')
+const limit=require("./middleware/ratelimitmiddleware")
 
+app.use(limit)
 app.use("/api/users", userRoutes);
-
-app.use("/api/auth", authRoutes);
+app.use("/api/auth", limit,authRoutes);
+app.use(errorhandling)
 
 app.listen(5001,()=>{
     console.log("server running on port 5001")
