@@ -5,8 +5,8 @@ const router = express.Router();
 const authmiddleware=require("../middleware/authmiddleware");
 const authorizedrole=require("../middleware/rolemiddleware");
 
-
-const {getUsers, getuserbyId, updateprofile } = require("../controller/userController");
+const upload = require("../middleware/uploadmiddleware");
+const {getUsers, getuserbyId, updateprofile ,uploadProfilePhoto,getProfilePhoto} = require("../controller/userController");
 
 router.get("/getusers",
     authmiddleware,
@@ -25,5 +25,20 @@ router.patch(
     authorizedrole("user"),
     updateprofile
 )
+
+router.post(
+  "/upload-profile-photo",
+  authmiddleware,
+  upload.single("profilePhoto"),
+  uploadProfilePhoto
+);
+
+
+router.get(
+  "/get-profile-photo",
+  authmiddleware,
+  getProfilePhoto
+);
+
 
 module.exports=router;

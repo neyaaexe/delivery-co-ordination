@@ -2,7 +2,7 @@ const User = require("../models/user")
 const dotenv = require("dotenv")
 const jwt = require("jsonwebtoken")
 dotenv.config()
-
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 const {PutObjectCommand}=require('@aws-sdk/client-s3')
 const crypto=require('crypto')
 const s3=require('../config/s3')
@@ -103,7 +103,7 @@ const updateprofile=async (req,res,next)=>{
     }
 }
 
-const uploadProfilePhoto=async(req,res)=>
+const uploadProfilePhoto=async(req,res,next)=>
 {
     try{
         if(!req.file)
@@ -119,7 +119,7 @@ const uploadProfilePhoto=async(req,res)=>
 
         const command =new PutObjectCommand({
             Bucket:process.env.AWS_S3_BUCKET_NAME,
-            key:fileName,
+            Key:fileName,
             Body:req.file.buffer,
             ContentType:req.file.mimetype
         })
@@ -175,7 +175,7 @@ const getProfilePhoto=async(req,res)=>
 
         const command = new GetObjectCommand({
             Bucket:process.env.AWS_S3_BUCKET_NAME,
-            key:user.profilePhotoKey
+            Key:user.profilePhotoKey
         })
 
         const imageUrl=await getSignedUrl(s3,command,{
